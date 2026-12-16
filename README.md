@@ -15,13 +15,33 @@ How do I use this?
 
 ### Vertex painting prompt
 
-Copy this block into chat for help choosing a version.
+Copy the prompt in your preferred language into chat for help choosing a version.
+
+**English**
 
 ```text
 https://github.com/octopus7/model-workflow
 How do I use the vertex painting workflow in this repository?
 Briefly compare the versions, then ask what result I want.
 Based on my answer, recommend a version and tell me which files to upload.
+```
+
+**한국어**
+
+```text
+https://github.com/octopus7/model-workflow
+이 저장소의 지침에 따라 버텍스 페인트를 어떻게 하는지 알려줘.
+버전별 차이를 간단히 설명하고 내가 원하는 결과를 물어봐 줘.
+내 답변에 맞는 버전을 추천하고 어떤 파일을 올리면 되는지 알려줘.
+```
+
+**日本語**
+
+```text
+https://github.com/octopus7/model-workflow
+このリポジトリの手順に沿って、頂点ペイントのやり方を教えてください。
+各バージョンの違いを簡単に説明してから、どんな仕上がりを希望するか私に聞いてください。
+私の回答に合ったバージョンを提案し、アップロードするファイルを教えてください。
 ```
 
 ## Modeling guidelines
