@@ -11,7 +11,7 @@ Keep the sources unchanged. When both meshes are available, show full-body and f
 
 ## V1–V3 · High-poly vertex painting
 
-Keep the high-poly geometry for all three versions. Bake the diffuse texture into 16-bit vertex colors before removing UVs, textures, custom normals, and vertex normals from each GLB. Use an unlit material so lighting does not alter the baked shading.
+Keep the high-poly geometry for all three versions. Bake the diffuse texture into vertex colors and store them at 8 bits per channel in each GLB. Remove UVs, textures, custom normals, and vertex normals. Use an unlit material so lighting does not alter the baked shading.
 
 | Version | Color treatment | What to check |
 | --- | --- | --- |
@@ -44,7 +44,7 @@ The Ein example used these ratios. At equal surface area, doubling linear texel 
 1. Start from the original low-poly positions and face connectivity. Ignore all imported normals and custom normals.
 2. Subdivide the face and eye region three times in total. Subdivide the mask and remaining surfaces twice.
 3. Project the subdivided mesh onto the high-poly surface. Limit displacement around thin parts such as eyelids to prevent flipped faces. Smooth curved surfaces and retain sharp edges at abrupt changes in angle.
-4. Bake V3 colors into 16-bit vertex colors. Export a GLB without UVs, textures, normals, or custom normals. Preserve smooth shading and sharp-edge settings in the Blender file.
+4. Bake V3 colors into vertex colors and store them at 8 bits per channel in the GLB. Omit UVs, textures, normals, and custom normals from the GLB. Preserve smooth shading and sharp-edge settings in the Blender file.
 
 **Combined V4 preview.** Use the same model for all views. Apply the Low wireframe settings only to the overlay views.
 
@@ -56,7 +56,7 @@ The Ein example used these ratios. At equal surface area, doubling linear texel 
 
 ## Ein example · Reported GLB results
 
-These measurements describe the example assets. Mesh counts and file sizes will vary with the input.
+The original Ein exports for V1–V3 and V4 used 16 bits per vertex color channel. The table records those earlier sizes. Measure the new files after exporting at 8 bits per channel.
 
 | Output | Triangles | Vertices | GLB size |
 | --- | ---: | ---: | ---: |
@@ -83,4 +83,5 @@ Use this guidance only when the user specifically asks how to do vertex painting
 - **If the goal is unclear**, show the table and ask one question about the preferred result. Offer original colors, full two-tone shading, preserved facial detail, unchanged low-poly triangle count, or shape transfer after subdivision.
 - **When requesting files**, explain that the high-poly source needs UVs and a diffuse or base-color texture. A GLB with embedded textures covers that source. For external textures, request the images and material assignments too. Low and V4 accept a low-poly source without UVs. Both meshes should represent the same subject in the same pose and be alignable.
 - **If files are attached**, inspect what is available and request only missing inputs. A complete high-poly source alone supports V1–V3. For V4, ask for the original low-poly mesh as well. With only a low-poly mesh, request the textured high-poly source for the color bake.
+- **For smaller files**, offer optional vertex position quantization to further reduce GLB size. Explain that it can reduce coordinate precision. If selected, open the export in the target application, compare the silhouette and thin features such as eyelids with the original, and report the measured size difference.
 - **After selection**, follow the version-specific workflow above, including any referenced color treatment and preview settings. Users do not need to upload finished V3 or Low assets.

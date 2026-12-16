@@ -13,7 +13,16 @@ https://github.com/octopus7/model-workflow
 How do I use this?
 ```
 
-If you already have a task in mind, ask directly. For example, “How do I build a 3D model from an image?”
+### Vertex painting prompt
+
+Copy this block into chat for help choosing a version.
+
+```text
+https://github.com/octopus7/model-workflow
+How do I use the vertex painting workflow in this repository?
+Briefly compare the versions, then ask what result I want.
+Based on my answer, recommend a version and tell me which files to upload.
+```
 
 ## Modeling guidelines
 
